@@ -13,6 +13,7 @@ import { EmptyState, Skeleton } from '../../components/States';
 import { useToast } from '../../components/Toast';
 import { daysLeft, formatDate, formatMoney } from '../../lib/format';
 import { startPayment } from '../account/Checkout';
+import { PAYMENTS_LIVE } from '../../lib/payments';
 import { usePricing, type PublicPricing } from '../../lib/pricing';
 
 type Overview = {
@@ -93,7 +94,7 @@ export default function Company() {
             <strong>{openQuote ? t('co.pendingContract') : contract?.expired ? t('account.expiredTitle') : t('co.noContract')}</strong>
             <p>{openQuote ? t('co.pendingLead') : t('co.noContractLead')}</p>
           </div>
-          {payable?.payment_url ? (
+          {PAYMENTS_LIVE && payable?.payment_url ? (
             <a className="btn btn-gold btn-lg" href={payable.payment_url}>{t('co.payLink')} {formatMoney(payable.total)} {t('common.sar')}</a>
           ) : contract?.expired ? (
             <button type="button" className="btn btn-gold btn-lg" onClick={() => setModal('renew')}>{t('co.renew')}</button>
@@ -206,7 +207,7 @@ export default function Company() {
                     <td>{formatMoney(o.total)} {t('common.sar')}</td>
                     <td><span className={`badge badge--${o.status}`}>{t(`pay.${o.status}` as 'pay.paid')}</span></td>
                     <td className="end">
-                      {o.status === 'pending' && o.payment_url && <a className="btn btn-gold btn-sm" href={o.payment_url}>{t('co.payLink')}</a>}
+                      {PAYMENTS_LIVE && o.status === 'pending' && o.payment_url && <a className="btn btn-gold btn-sm" href={o.payment_url}>{t('co.payLink')}</a>}
                     </td>
                   </tr>
                 ))}
@@ -319,7 +320,7 @@ function BuyModal({ type, companyId, contract, pricing, onClose, onDone }: {
         {q && !q.online && <p className="buy__note">{t('co.overOnline', { n: pricing.company_online_max })}</p>}
         {error && <Alert tone="error">{error}</Alert>}
         <div className="buy__actions">
-          {q?.online && (
+          {PAYMENTS_LIVE && q?.online && (
             <button type="button" className="btn btn-gold btn-lg" disabled={busy || qty < min} onClick={() => submit(false)}>
               {busy ? <Spinner small /> : <><Icon name="lock" /> {t('co.payNow')}</>}
             </button>

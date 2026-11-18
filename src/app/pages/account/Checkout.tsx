@@ -9,10 +9,12 @@ import { Icon } from '../../components/Icon';
 import { Alert } from '../../components/Field';
 import { Spinner } from '../../components/PageLoader';
 import { formatDate, formatMoney } from '../../lib/format';
+import { PAYMENTS_LIVE } from '../../lib/payments';
 
 type Quote = { total: number; subtotal: number; vat_amount: number; unit_price: number };
 
 export async function startPayment(orderId: string) {
+  if (!PAYMENTS_LIVE) throw new Error('payments_not_live');
   const { data, error } = await supabase.functions.invoke('create-payment', { body: { order_id: orderId, origin: location.origin } });
   if (error || !data?.url) throw error ?? new Error('no_url');
   location.assign(data.url as string);
@@ -100,13 +102,22 @@ export default function Checkout() {
                 <div><dt>{t('checkout.vat')}</dt><dd>{formatMoney(q.vat_amount)} {t('common.sar')}</dd></div>
                 <div className="checkout__total"><dt>{t('checkout.total')}</dt><dd><span className="num">{formatMoney(q.total)}</span> {t('common.sar')}</dd></div>
               </dl>
-              {failed && <Alert tone="error">{t('checkout.unavailable')}</Alert>}
-              <button type="button" className="btn btn-gold btn-lg btn-block" onClick={pay} disabled={busy}>
-                {busy ? <><Spinner small /> {t('checkout.redirecting')}</> : <><Icon name="lock" /> {t('checkout.pay', { total: formatMoney(q.total) })}</>}
-              </button>
-              <p className="checkout__agree">{agree}</p>
-              <p className="checkout__secure"><Icon name="shield" /> {t('checkout.secure')}</p>
-              <p className="checkout__methods">{t('checkout.methods')}</p>
+              {PAYMENTS_LIVE ? (
+                <>
+                  {failed && <Alert tone="error">{t('checkout.unavailable')}</Alert>}
+                  <button type="button" className="btn btn-gold btn-lg btn-block" onClick={pay} disabled={busy}>
+                    {busy ? <><Spinner small /> {t('checkout.redirecting')}</> : <><Icon name="lock" /> {t('checkout.pay', { total: formatMoney(q.total) })}</>}
+                  </button>
+                  <p className="checkout__agree">{agree}</p>
+                  <p className="checkout__secure"><Icon name="shield" /> {t('checkout.secure')}</p>
+                  <p className="checkout__methods">{t('checkout.methods')}</p>
+                </>
+              ) : (
+                <>
+                  <Alert tone="info">{t('checkout.soonLead')}</Alert>
+                  <button type="button" className="btn btn-gold btn-lg btn-block" disabled>{t('checkout.soonBtn')}</button>
+                </>
+              )}
             </>
           )}
         </section>

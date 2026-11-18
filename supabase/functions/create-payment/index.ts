@@ -10,6 +10,10 @@ const ITEM = { individual: 'The Luxury Club membership (1 year)', company: 'The 
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  // No payment pages on the test gateway: a test card must not activate a real membership.
+  if ((Deno.env.get('MYFATOORAH_BASE_URL') ?? 'https://apitest.myfatoorah.com').includes('apitest')) {
+    return json({ error: 'payments_not_live' }, 503);
+  }
   try {
     const auth = req.headers.get('Authorization') ?? '';
     const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {

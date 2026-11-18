@@ -259,6 +259,8 @@ export const ar = {
   'checkout.secure': "دفع آمن عبر ماي فاتورة. لا نحتفظ ببيانات بطاقتك.",
   'checkout.methods': "مدى · Visa · Mastercard · Apple Pay",
   'checkout.unavailable': "الدفع الإلكتروني غير متاح حاليًا. تواصل معنا وسنفعّل عضويتك.",
+  'checkout.soonLead': "نعمل على تفعيل الدفع الإلكتروني، وسيكون متاحًا هنا قريبًا.",
+  'checkout.soonBtn': "قريبًا",
   'checkout.okTitle': "تم الدفع، مرحبًا بك!",
   'checkout.okLead': "عضويتك مفعّلة، وأرسلنا الإيصال إلى بريدك.",
   'checkout.okBtn': "عرض بطاقتي",

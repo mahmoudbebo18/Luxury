@@ -260,6 +260,8 @@ export const en: Record<StringKey, string> = {
   'checkout.secure': "Secure payment by MyFatoorah. We never store your card.",
   'checkout.methods': "mada · Visa · Mastercard · Apple Pay",
   'checkout.unavailable': "Online payment isn't available right now. Contact us and we'll activate your membership.",
+  'checkout.soonLead': "We're setting up online payment. It will be available here soon.",
+  'checkout.soonBtn': "Coming soon",
   'checkout.okTitle': "Payment received. Welcome!",
   'checkout.okLead': "Your membership is active and the receipt is in your inbox.",
   'checkout.okBtn': "View my card",
