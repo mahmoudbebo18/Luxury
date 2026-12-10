@@ -139,6 +139,15 @@
   @include bp(900px) {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  // one service only (legal and roadside are hidden, see the tag with-legal-roadside)
+  &--single {
+    max-width: 30rem;
+    margin-inline: auto;
+    @include bp(900px) {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
 .service-card {

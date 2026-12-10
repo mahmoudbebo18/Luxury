@@ -12,8 +12,8 @@ const ENV = process.env;
 const ASSET_ORIGIN =
   ENV.CF_PAGES_URL && ENV.CF_PAGES_BRANCH && ENV.CF_PAGES_BRANCH !== 'master' ? ENV.CF_PAGES_URL.replace(/\/$/, '') : SITE;
 const OG_ALT = {
-  ar: 'The Luxury Club: عضوية واحدة للاستشارات القانونية والمساعدة على الطريق وتأشيرات السفر',
-  en: 'The Luxury Club: one membership for legal advice, roadside assistance and travel visas',
+  ar: 'The Luxury Club: عضوية واحدة لتأشيرات السفر',
+  en: 'The Luxury Club: one membership for your travel visas',
 };
 const ogImage = (lang: 'ar' | 'en') => [
   `<meta property="og:image" content="${ASSET_ORIGIN}/imgs/og.jpg" />`,
