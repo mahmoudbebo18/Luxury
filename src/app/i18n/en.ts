@@ -163,9 +163,9 @@ export const en: Record<StringKey, string> = {
   'aside.eyebrow': "The Luxury Club",
   'aside.title': "Your membership and services, in one place",
   'aside.lead': "A digital card, and services one message away.",
-  'aside.perk1': "Travel visas",
+  'aside.perk1': "A private annual membership",
   'aside.perk2': "A digital membership card",
-  'aside.perk3': "Request with one message",
+  'aside.perk3': "For individuals and companies",
   'aside.price': "SAR {price} a year · VAT included",
   'auth.loginLead': "Sign in to see your card and request services.",
   'reg.title': "Create your account",
@@ -393,7 +393,7 @@ export const en: Record<StringKey, string> = {
   'acc.city': "City",
   'acc.mailLang': "Email language",
   'acc.includes': "What your membership includes",
-  'acc.includesLead': "A full year of the travel visa service, with a digital card that verifies your membership.",
+  'acc.includesLead': "A full year of membership, with a digital card that verifies it.",
 
   // Payments tab
   'pay.lead': "All your orders and their receipts in one place.",

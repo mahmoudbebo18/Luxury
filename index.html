@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Luxury Club | عضوية الخدمات الخاصة للأفراد والشركات</title>
-    <meta name="description" content="عضوية سنوية بـ {{price}} ريالًا شاملة الضريبة، ننجز فيها تأشيرات سفرك من البداية للنهاية. للأفراد والشركات في المملكة العربية السعودية." />
+    <title>The Luxury Club | عضوية خاصة للأفراد والشركات</title>
+    <meta name="description" content="عضوية سنوية خاصة بـ {{price}} ريالًا شاملة الضريبة، ببطاقة رقمية باسمك. للأفراد والشركات في المملكة العربية السعودية." />
     <!-- @seo -->
     <meta name="theme-color" content="#0b0e09" />
     <link rel="icon" href="/imgs/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Luxury Club" />
     <meta property="og:locale" content="ar_SA" />
-    <meta property="og:title" content="The Luxury Club | عضوية الخدمات الخاصة" />
-    <meta property="og:description" content="تأشيرات سفرك نُنجزها عنك في عضوية واحدة. للأفراد والشركات." />
+    <meta property="og:title" content="The Luxury Club | عضوية خاصة" />
+    <meta property="og:description" content="عضوية خاصة ببطاقة رقمية باسمك، للأفراد والشركات." />
     <link rel="preload" as="image" href="/imgs/lounge-candles-840.webp" fetchpriority="high" imagesrcset="/imgs/lounge-candles-480.webp 480w, /imgs/lounge-candles-840.webp 840w" imagesizes="(min-width: 960px) 420px, 90vw" />
     <script type="module" src="/src/site/main.ts"></script>
   </head>
@@ -25,8 +25,8 @@
         <div class="container hero__grid">
           <div class="hero__text">
             <span class="eyebrow" data-reveal>نادي عضوية خاص · المملكة العربية السعودية</span>
-            <h1 class="hero__title" data-reveal style="--d: 1">عضويةٌ واحدة،<br />وخدماتٌ <em>تُنجَز عنك.</em></h1>
-            <p class="hero__lead" data-reveal style="--d: 2">تأشيرات سفرك نُنجزها عنك من البداية للنهاية، في عضوية سنوية واحدة. لك، أو لفريق شركتك بالكامل.</p>
+            <h1 class="hero__title" data-reveal style="--d: 1">عضويةٌ واحدة،<br />لك <em>ولفريقك.</em></h1>
+            <p class="hero__lead" data-reveal style="--d: 2">عضوية سنوية خاصة ببطاقة رقمية باسمك. لك، أو لفريق شركتك بالكامل.</p>
             <div class="price-chip" data-reveal style="--d: 3"><strong class="num">{{price}}</strong> ريال سنويًا · شامل الضريبة</div>
             <div class="hero__ctas" data-reveal style="--d: 4">
               <a class="btn btn-gold btn-lg" href="/register">عضوية فردية <svg class="icon flip" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow" /></svg></a>
@@ -59,49 +59,18 @@
 
       <div class="facts">
         <ul class="container">
-          <li><strong class="facts__word">تأشيرات السفر</strong>نُنجزها عنك</li>
+          <li><strong class="facts__word">بطاقة رقمية</strong>باسمك وبرمز QR</li>
           <li><strong class="num">{{price}}</strong>ريال سنويًا</li>
           <li><strong class="facts__word">أفراد وشركات</strong>عضوية لك أو لفريقك</li>
         </ul>
       </div>
-
-      <!-- ============================================================ Services -->
-      <section class="section" id="services">
-        <div class="container">
-          <div class="section-head">
-            <span class="eyebrow" data-reveal>خدمات العضوية</span>
-            <h2 data-reveal style="--d: 1">خدمة تطلبها برسالة واحدة.</h2>
-            <p data-reveal style="--d: 2">نتولّى طلب تأشيرتك عنك من البداية للنهاية، وتدفع رسوم السفارة فقط.</p>
-          </div>
-
-          <div class="services-grid services-grid--single">
-
-            <article class="service-card" id="visas" data-reveal style="--d: 2">
-              <span class="service-card__num" aria-hidden="true">01</span>
-              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-passport" /></svg></span>
-              <h3>تأشيرات السفر</h3>
-              <p>نُنجز طلب تأشيرتك السياحية من البداية للنهاية، بدون رسوم خدمة إضافية.</p>
-              <ul class="check-list">
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>تجهيز الطلب ومتابعته حتى الإصدار</li>
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>تدفع رسوم السفارة فقط</li>
-              </ul>
-              <a class="link-arrow" href="/services#visas">تفاصيل الخدمة <svg class="icon flip" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow" /></svg></a>
-            </article>
-          </div>
-
-          <p class="services-note" data-reveal>
-            <svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-shield" /></svg>
-            <span>تُقدَّم كل خدمة وفق <a href="/terms">الشروط والأحكام</a> وحدود العضوية.</span>
-          </p>
-        </div>
-      </section>
 
       <!-- ============================================================ How it works -->
       <section class="section section--deep" id="how">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow" data-reveal>كيف تعمل العضوية</span>
-            <h2 data-reveal style="--d: 1">من التسجيل إلى أول طلب، في دقائق.</h2>
+            <h2 data-reveal style="--d: 1">من التسجيل إلى بطاقتك، في دقائق.</h2>
           </div>
           <ol class="steps">
             <li data-reveal>
@@ -113,8 +82,8 @@
               <p>ادفع {{price}} ريالًا بمدى أو البطاقة أو Apple Pay، وتبدأ عضويتك لسنة كاملة فورًا.</p>
             </li>
             <li data-reveal style="--d: 2">
-              <h3>اطلب خدمتك</h3>
-              <p>بطاقتك الرقمية في جوالك، واطلب أي خدمة من حسابك برسالة واتساب جاهزة.</p>
+              <h3>استخدم بطاقتك</h3>
+              <p>بطاقتك الرقمية في جوالك، وتفاصيل عضويتك في حسابك.</p>
             </li>
           </ol>
         </div>
@@ -138,9 +107,7 @@
                 <small>شامل ضريبة القيمة المضافة 15%</small>
               </div>
               <ul class="check-list">
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>خدمة تأشيرات السفر طوال مدة العضوية</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>بطاقة عضوية رقمية برمز QR</li>
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>طلب الخدمات من حسابك مباشرة</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>تذكير قبل انتهاء العضوية، وتجديد بضغطة</li>
               </ul>
               <a class="btn btn-gold btn-lg" href="/register">ابدأ عضويتك <svg class="icon flip" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow" /></svg></a>
@@ -214,15 +181,11 @@
           <div class="faq" data-reveal>
             <details>
               <summary>ماذا تشمل العضوية؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
-              <div class="faq__body">خدمة تأشيرات السفر: نجهّز طلبك ونتابعه حتى الإصدار، وفق الشروط والأحكام وحدود الخدمة الموضحة فيها.</div>
+              <div class="faq__body">بطاقة عضوية رقمية باسمك وحساب على المنصة لسنة كاملة، وفق الشروط والأحكام.</div>
             </details>
             <details>
               <summary>كم مدة العضوية، ومتى تبدأ؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
               <div class="faq__body">سنة كاملة تبدأ من لحظة الدفع. ونذكّرك قبل انتهائها، وعند التجديد تُضاف السنة الجديدة إلى تاريخ الانتهاء الحالي فلا يضيع أي يوم.</div>
-            </details>
-            <details>
-              <summary>كيف أطلب خدمة؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
-              <div class="faq__body">من حسابك، اختر الخدمة، وتُفتح لك رسالة واتساب جاهزة باسمك ورقم عضويتك.</div>
             </details>
             <details>
               <summary>كيف تعمل عضوية الشركات؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>

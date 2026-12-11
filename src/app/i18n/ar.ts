@@ -162,9 +162,9 @@ export const ar = {
   'aside.eyebrow': "The Luxury Club",
   'aside.title': "عضويتك وخدماتك في مكان واحد",
   'aside.lead': "بطاقة رقمية، وخدمات تطلبها برسالة واحدة.",
-  'aside.perk1': "تأشيرات السفر",
+  'aside.perk1': "عضوية سنوية خاصة",
   'aside.perk2': "بطاقة عضوية رقمية",
-  'aside.perk3': "طلب الخدمة برسالة واحدة",
+  'aside.perk3': "للأفراد والشركات",
   'aside.price': "{price} ريال سنويًا · شامل الضريبة",
   'auth.loginLead': "سجّل الدخول لعرض بطاقتك وطلب خدماتك.",
   'reg.title': "أنشئ حسابك",
@@ -392,7 +392,7 @@ export const ar = {
   'acc.city': "المدينة",
   'acc.mailLang': "لغة الرسائل",
   'acc.includes': "ما تشمله عضويتك",
-  'acc.includesLead': "سنة كاملة من خدمة تأشيرات السفر، ببطاقة رقمية للتحقق من عضويتك.",
+  'acc.includesLead': "سنة كاملة من العضوية، ببطاقة رقمية للتحقق منها.",
 
   // Payments tab
   'pay.lead': "كل طلباتك وإيصالاتها في مكان واحد.",

@@ -1,8 +1,13 @@
 # Old 2021 site URLs
 /index-en.html         /en/            301
 /index-en              /en/            301
-/services-en.html      /en/services    301
-/services-en           /en/services    301
+/services-en.html      /en/            302
+/services-en           /en/            302
+# No member services for now (tags with-legal-roadside, with-visas): the services pages are removed.
+/services               /               302
+/services.html          /               302
+/en/services            /en/            302
+/en/services.html       /en/            302
 /terms%20.html         /terms          301
 /terms-en.html         /en/terms       301
 /terms-en              /en/terms       301

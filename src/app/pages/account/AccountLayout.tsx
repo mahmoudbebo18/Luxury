@@ -8,11 +8,15 @@ import { useT } from '../../i18n';
 import { Icon } from '../../components/Icon';
 import { PageLoader } from '../../components/PageLoader';
 import { daysLeft, formatDate } from '../../lib/format';
+import { useMyServices } from './shared';
 
 export default function AccountLayout() {
   const { t, lang } = useT();
   const { account, isAdmin } = useAuth();
   const { pathname } = useLocation();
+  // No published service (the club paused them all): no services tab. Publishing one brings it back.
+  const services = useMyServices();
+  const hasServices = (services.data?.length ?? 0) > 0;
 
   if (!account) return <PageLoader />;
   // The admin account only reaches /account/profile (its password); it has no membership tabs.
@@ -27,7 +31,7 @@ export default function AccountLayout() {
     { to: '/account', end: true, icon: 'home', label: t('acc.tab.overview') },
     { to: '/account/profile', icon: 'user', label: t('acc.tab.profile') },
     { to: '/account/payments', icon: 'receipt', label: t('acc.tab.payments') },
-    { to: '/account/services', icon: 'sparkle', label: t('acc.tab.services') },
+    ...(hasServices ? [{ to: '/account/services', icon: 'sparkle', label: t('acc.tab.services') }] : []),
   ];
 
   const meta =

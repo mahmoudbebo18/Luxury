@@ -166,6 +166,7 @@ export default function Dashboard() {
         </div>
       )}
 
+      {(services.data?.length ?? 0) > 0 && (
       <section className="ov-section">
         <div className="acct-section-head">
           <h2>{hasMembership ? t('account.services') : t('acc.includes')}</h2>
@@ -203,6 +204,7 @@ export default function Dashboard() {
           })}
         </div>
       </section>
+      )}
 
       <div className="ov-bottom">
         <section className="ov-panel">
