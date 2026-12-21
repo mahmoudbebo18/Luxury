@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Luxury Club | عضوية خاصة للأفراد والشركات</title>
-    <meta name="description" content="عضوية سنوية خاصة بـ {{price}} ريالًا شاملة الضريبة، ببطاقة رقمية باسمك. للأفراد والشركات في المملكة العربية السعودية." />
+    <title>The Luxury Club | عضوية خصومات للأفراد والشركات</title>
+    <meta name="description" content="عضوية خصومات سنوية بـ {{price}} ريالًا شاملة الضريبة: خصومات وعروض حصرية لدى شركائنا ببطاقة رقمية باسمك. للأفراد والشركات في المملكة العربية السعودية." />
     <!-- @seo -->
     <meta name="theme-color" content="#0b0e09" />
     <link rel="icon" href="/imgs/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Luxury Club" />
     <meta property="og:locale" content="ar_SA" />
-    <meta property="og:title" content="The Luxury Club | عضوية خاصة" />
-    <meta property="og:description" content="عضوية خاصة ببطاقة رقمية باسمك، للأفراد والشركات." />
+    <meta property="og:title" content="The Luxury Club | عضوية خصومات" />
+    <meta property="og:description" content="خصومات وعروض حصرية لدى شركائنا ببطاقة رقمية باسمك، للأفراد والشركات." />
     <link rel="preload" as="image" href="/imgs/lounge-candles-840.webp" fetchpriority="high" imagesrcset="/imgs/lounge-candles-480.webp 480w, /imgs/lounge-candles-840.webp 840w" imagesizes="(min-width: 960px) 420px, 90vw" />
     <script type="module" src="/src/site/main.ts"></script>
   </head>
@@ -24,9 +24,9 @@
       <section class="hero">
         <div class="container hero__grid">
           <div class="hero__text">
-            <span class="eyebrow" data-reveal>نادي عضوية خاص · المملكة العربية السعودية</span>
+            <span class="eyebrow" data-reveal>عضوية خصومات · المملكة العربية السعودية</span>
             <h1 class="hero__title" data-reveal style="--d: 1">عضويةٌ واحدة،<br />لك <em>ولفريقك.</em></h1>
-            <p class="hero__lead" data-reveal style="--d: 2">عضوية سنوية خاصة ببطاقة رقمية باسمك. لك، أو لفريق شركتك بالكامل.</p>
+            <p class="hero__lead" data-reveal style="--d: 2">خصومات وعروض حصرية لدى شركائنا، ببطاقة رقمية باسمك. لك، أو لفريق شركتك بالكامل.</p>
             <div class="price-chip" data-reveal style="--d: 3"><strong class="num">{{price}}</strong> ريال سنويًا · شامل الضريبة</div>
             <div class="hero__ctas" data-reveal style="--d: 4">
               <a class="btn btn-gold btn-lg" href="/register">عضوية فردية <svg class="icon flip" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow" /></svg></a>
@@ -59,18 +59,70 @@
 
       <div class="facts">
         <ul class="container">
-          <li><strong class="facts__word">بطاقة رقمية</strong>باسمك وبرمز QR</li>
+          <li><strong class="facts__word">خصومات حصرية</strong>لدى شركائنا</li>
           <li><strong class="num">{{price}}</strong>ريال سنويًا</li>
           <li><strong class="facts__word">أفراد وشركات</strong>عضوية لك أو لفريقك</li>
         </ul>
       </div>
+
+      <!-- ============================================================ Offers -->
+      <section class="section" id="offers">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal>العروض والمكافآت</span>
+            <h2 data-reveal style="--d: 1">خصومات حصرية لدى شركائنا.</h2>
+            <p data-reveal style="--d: 2">اعرض بطاقتك لدى الشريك، واستخدم كوبونات الخصم التي تصل إلى حسابك طوال مدة عضويتك.</p>
+          </div>
+
+          <div class="services-grid">
+
+            <article class="service-card" data-reveal style="--d: 1">
+              <span class="service-card__num" aria-hidden="true">01</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-dining" /></svg></span>
+              <h3>المطاعم والمقاهي</h3>
+              <p>خصومات وعروض خاصة لدى المطاعم والمقاهي الشريكة.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>كوبونات خصم بقيمة محددة</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>عروض حصرية للأعضاء</li>
+              </ul>
+            </article>
+
+            <article class="service-card" data-reveal style="--d: 2">
+              <span class="service-card__num" aria-hidden="true">02</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-hotel" /></svg></span>
+              <h3>الفنادق والتجارب</h3>
+              <p>عروض وخصومات لدى الفنادق والوجهات والفعاليات المشاركة.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>أسعار خاصة للأعضاء</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>خصومات على الفعاليات</li>
+              </ul>
+            </article>
+
+            <article class="service-card" data-reveal style="--d: 3">
+              <span class="service-card__num" aria-hidden="true">03</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-bag" /></svg></span>
+              <h3>المتاجر والعلامات التجارية</h3>
+              <p>خصومات لدى مجموعة من المتاجر والعلامات التجارية.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>كوبونات تصلك في حسابك</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>تحديث مستمر لقائمة الشركاء</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="services-note" data-reveal>
+            <svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-shield" /></svg>
+            <span>يقدّم الشريك الخصم في متجره وفق شروط كل عرض، وفق <a href="/terms">الشروط والأحكام</a>.</span>
+          </p>
+        </div>
+      </section>
 
       <!-- ============================================================ How it works -->
       <section class="section section--deep" id="how">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow" data-reveal>كيف تعمل العضوية</span>
-            <h2 data-reveal style="--d: 1">من التسجيل إلى بطاقتك، في دقائق.</h2>
+            <h2 data-reveal style="--d: 1">من التسجيل إلى أول خصم، في دقائق.</h2>
           </div>
           <ol class="steps">
             <li data-reveal>
@@ -83,7 +135,7 @@
             </li>
             <li data-reveal style="--d: 2">
               <h3>استخدم بطاقتك</h3>
-              <p>بطاقتك الرقمية في جوالك، وتفاصيل عضويتك في حسابك.</p>
+              <p>اعرض بطاقتك لدى الشريك، واستخدم كوبونات الخصم من حسابك.</p>
             </li>
           </ol>
         </div>
@@ -107,6 +159,7 @@
                 <small>شامل ضريبة القيمة المضافة 15%</small>
               </div>
               <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>خصومات وعروض حصرية لدى شركائنا</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>بطاقة عضوية رقمية برمز QR</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>تذكير قبل انتهاء العضوية، وتجديد بضغطة</li>
               </ul>
@@ -118,7 +171,7 @@
               <h3>عضويات لفريقك، باسم شركتك</h3>
               <p class="plan__lead">اشترِ العدد الذي تحتاجه من العضويات، وامنحها لموظفيك من لوحة تحكم خاصة بشركتك.</p>
               <ul class="check-list">
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>اسم شركتك على بطاقة كل موظف</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>خصومات الشركاء لكل موظف، واسم شركتك على بطاقته</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>دعوة الموظفين بالبريد أو برفع ملف Excel</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>نقل العضوية من موظف لآخر عند الحاجة</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>فاتورة ضريبية باسم الشركة، وأسعار خاصة للأعداد الكبيرة</li>
@@ -135,7 +188,7 @@
           <div class="section-head" style="margin: 0">
             <span class="eyebrow" data-reveal>بطاقة العضوية</span>
             <h2 data-reveal style="--d: 1">بطاقتك في جوالك، دائمًا.</h2>
-            <p data-reveal style="--d: 2">بطاقة رقمية باسمك ورقم عضويتك ورمز QR، يُتحقق منها في ثوانٍ. وموظفو الشركات تحمل بطاقاتهم اسم شركتهم.</p>
+            <p data-reveal style="--d: 2">بطاقة رقمية باسمك ورقم عضويتك ورمز QR، يتحقق منها الشريك في ثوانٍ ويصرف كوبونك. وموظفو الشركات تحمل بطاقاتهم اسم شركتهم.</p>
           </div>
           <div class="showcase__cards" aria-hidden="true" data-reveal style="--d: 1">
             <div class="member-card">
@@ -181,7 +234,7 @@
           <div class="faq" data-reveal>
             <details>
               <summary>ماذا تشمل العضوية؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
-              <div class="faq__body">بطاقة عضوية رقمية باسمك وحساب على المنصة لسنة كاملة، وفق الشروط والأحكام.</div>
+              <div class="faq__body">خصومات وعروض وكوبونات خصم لدى شركائنا لسنة كاملة، ببطاقة عضوية رقمية باسمك يتحقق منها الشريك. ولا تشمل العضوية أي خدمات أخرى.</div>
             </details>
             <details>
               <summary>كم مدة العضوية، ومتى تبدأ؟<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
@@ -209,7 +262,7 @@
             <div class="family__text">
               <span class="eyebrow">من عائلة The Luxury Club</span>
               <img src="/imgs/dasman-logo-light.png" width="360" height="197" loading="lazy" alt="دسمان" />
-              <p>دسمان: عضوية حصرية للطلبة الكويتيين الدارسين في الرياض، تجمع الخدمات والعروض والأنشطة في منصة واحدة.</p>
+              <p>دسمان: عضوية خصومات حصرية للطلبة الكويتيين الدارسين في الرياض، بعروض ومكافآت لدى شركائها.</p>
             </div>
             <a class="btn btn-ghost" href="https://dasman.the-luxury-club.com/?utm_source=luxury&amp;utm_medium=site&amp;utm_campaign=family" target="_blank" rel="noopener">اكتشف دسمان <svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow-out" /></svg></a>
           </div>

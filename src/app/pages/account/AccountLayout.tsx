@@ -1,6 +1,6 @@
 // One account area for members: a dark "lounge" band with the member's name and status, a tab bar
-// (overview, my details, payments, services) and the tab's page under it. Every tab keeps its own
-// URL (/account, /account/profile, /account/payments, /account/services).
+// (overview, coupons, my details, payments, services) and the tab's page under it. Every tab keeps its own
+// URL (/account, /account/coupons, /account/profile, /account/payments, /account/services).
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useAuth } from '../../auth/AuthProvider';
@@ -29,6 +29,7 @@ export default function AccountLayout() {
 
   const tabs = [
     { to: '/account', end: true, icon: 'home', label: t('acc.tab.overview') },
+    { to: '/account/coupons', icon: 'ticket', label: t('acc.tab.coupons') },
     { to: '/account/profile', icon: 'user', label: t('acc.tab.profile') },
     { to: '/account/payments', icon: 'receipt', label: t('acc.tab.payments') },
     ...(hasServices ? [{ to: '/account/services', icon: 'sparkle', label: t('acc.tab.services') }] : []),

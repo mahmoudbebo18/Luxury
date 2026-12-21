@@ -11,6 +11,9 @@ const Companies = lazy(() => import('./Companies'));
 const CompanyDetail = lazy(() => import('./CompanyDetail'));
 const Payments = lazy(() => import('./Payments'));
 const Services = lazy(() => import('./Services'));
+const Partners = lazy(() => import('./Partners'));
+const Coupons = lazy(() => import('./Coupons'));
+const Redemptions = lazy(() => import('./Redemptions'));
 const Emails = lazy(() => import('./Emails'));
 const Content = lazy(() => import('./Content'));
 const Settings = lazy(() => import('./Settings'));
@@ -25,6 +28,9 @@ export default function AdminApp() {
         <Route path="companies" element={<Companies />} />
         <Route path="companies/:id" element={<CompanyDetail />} />
         <Route path="payments" element={<Payments />} />
+        <Route path="partners" element={<Partners />} />
+        <Route path="coupons" element={<Coupons />} />
+        <Route path="redemptions" element={<Redemptions />} />
         <Route path="services" element={<Services />} />
         <Route path="emails" element={<Emails />} />
         <Route path="content" element={<Content />} />

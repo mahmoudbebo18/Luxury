@@ -12,6 +12,7 @@ import { daysLeft, formatDate, formatMoney } from '../../lib/format';
 import { anchorOf, pick } from '../../lib/services';
 import { usePricing } from '../../lib/pricing';
 import { methodLabel, orderLabel, statusLabel, useMyOrders, useMyServices } from './shared';
+import { useMyCoupons } from './Coupons';
 
 export default function Dashboard() {
   const { t, lang } = useT();
@@ -20,6 +21,7 @@ export default function Dashboard() {
   const [qrOpen, setQrOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const services = useMyServices();
+  const coupons = useMyCoupons();
   const orders = useMyOrders();
   const pricing = usePricing();
 
@@ -28,6 +30,7 @@ export default function Dashboard() {
   const isCompanyAdmin = account.companies.length > 0;
   const company = account.companies[0];
   const hasMembership = account.status !== 'none';
+  const availableCoupons = (coupons.data ?? []).filter((c) => c.state === 'available');
   const active = account.status === 'active';
   const left = m ? daysLeft(m.expires_at) : 0;
   const span = m ? new Date(m.expires_at).getTime() - new Date(m.starts_at).getTime() : 1;
@@ -164,6 +167,29 @@ export default function Dashboard() {
             </div>
           </section>
         </div>
+      )}
+
+      {hasMembership && (
+      <section className="ov-section">
+        <div className="acct-section-head">
+          <h2>{t('coupons.title')}</h2>
+          <Link className="link-arrow" to="/account/coupons">{t('acc.allCoupons')} <Icon name="arrow" className="icon-flip" /></Link>
+        </div>
+        {availableCoupons.length === 0 ? (
+          <p className="muted">{coupons.isLoading ? '…' : t('coupons.emptyAvailable')}</p>
+        ) : (
+          <div className="acct-services__grid">
+            {availableCoupons.slice(0, 3).map((c) => (
+              <Link key={c.id} to="/account/coupons" className="acct-svc">
+                <span className="acct-svc__icon"><Icon name="ticket" /></span>
+                <strong>{c.title}</strong>
+                <small>{c.partner} · {formatMoney(c.value)} {t('common.sar')}</small>
+                <span className="acct-svc__go">{t('acc.couponUse')} <Icon name="arrow" className="icon-flip" /></span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
       )}
 
       {(services.data?.length ?? 0) > 0 && (

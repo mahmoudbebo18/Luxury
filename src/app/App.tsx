@@ -22,6 +22,7 @@ const PaymentResult = lazy(() => import('./pages/account/PaymentResult'));
 const Payments = lazy(() => import('./pages/account/Payments'));
 const Profile = lazy(() => import('./pages/account/Profile'));
 const MemberServices = lazy(() => import('./pages/account/Services'));
+const MemberCoupons = lazy(() => import('./pages/account/Coupons'));
 const Join = lazy(() => import('./pages/account/Join'));
 const Verify = lazy(() => import('./pages/account/Verify'));
 const Company = lazy(() => import('./pages/company/Company'));
@@ -63,6 +64,7 @@ export function App() {
                   <Route element={<AppLayout />}>
                     <Route path="/account" element={<RequireAuth><AccountLayout /></RequireAuth>}>
                       <Route index element={<RequireMember><Dashboard /></RequireMember>} />
+                      <Route path="coupons" element={<RequireMember><MemberCoupons /></RequireMember>} />
                       <Route path="services" element={<RequireMember><MemberServices /></RequireMember>} />
                       <Route path="payments" element={<RequireMember><Payments /></RequireMember>} />
                       <Route path="profile" element={<Profile />} />

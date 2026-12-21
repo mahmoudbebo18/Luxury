@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The Luxury Club | Private membership for individuals and companies</title>
-    <meta name="description" content="A private annual membership for SAR {{price}}, VAT included, with a digital card in your name. For individuals and companies in Saudi Arabia." />
+    <title>The Luxury Club | Discount membership for individuals and companies</title>
+    <meta name="description" content="An annual discount membership for SAR {{price}}, VAT included: exclusive discounts and offers at our partners with a digital card in your name. For individuals and companies in Saudi Arabia." />
     <!-- @seo -->
     <meta name="theme-color" content="#0b0e09" />
     <link rel="icon" href="/imgs/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="The Luxury Club" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="The Luxury Club | Private membership" />
-    <meta property="og:description" content="A private membership with a digital card in your name, for individuals and companies." />
+    <meta property="og:title" content="The Luxury Club | Discount membership" />
+    <meta property="og:description" content="Exclusive discounts and offers at our partners with a digital card in your name, for individuals and companies." />
     <link rel="preload" as="image" href="/imgs/lounge-candles-840.webp" fetchpriority="high" imagesrcset="/imgs/lounge-candles-480.webp 480w, /imgs/lounge-candles-840.webp 840w" imagesizes="(min-width: 960px) 420px, 90vw" />
     <script type="module" src="/src/site/main.ts"></script>
   </head>
@@ -24,9 +24,9 @@
       <section class="hero">
         <div class="container hero__grid">
           <div class="hero__text">
-            <span class="eyebrow" data-reveal>Private membership club · Saudi Arabia</span>
+            <span class="eyebrow" data-reveal>Discount membership · Saudi Arabia</span>
             <h1 class="hero__title" data-reveal style="--d: 1">One membership.<br /><em>Everything handled.</em></h1>
-            <p class="hero__lead" data-reveal style="--d: 2">A private annual membership with a digital card in your name. For you, or for your whole team.</p>
+            <p class="hero__lead" data-reveal style="--d: 2">Exclusive discounts and offers at our partners, with a digital card in your name. For you, or for your whole team.</p>
             <div class="price-chip" data-reveal style="--d: 3"><strong class="num">{{price}}</strong> SAR a year · VAT included</div>
             <div class="hero__ctas" data-reveal style="--d: 4">
               <a class="btn btn-gold btn-lg" href="/register?lang=en">Individual membership <svg class="icon flip" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow" /></svg></a>
@@ -59,18 +59,70 @@
 
       <div class="facts">
         <ul class="container">
-          <li><strong class="facts__word">Digital card</strong>In your name, with a QR code</li>
+          <li><strong class="facts__word">Exclusive discounts</strong>At our partners</li>
           <li><strong class="num">{{price}}</strong>SAR a year</li>
           <li><strong class="facts__word">You &amp; your team</strong>Individuals and companies</li>
         </ul>
       </div>
+
+      <!-- ============================================================ Offers -->
+      <section class="section" id="offers">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow" data-reveal>Offers &amp; rewards</span>
+            <h2 data-reveal style="--d: 1">Exclusive discounts at our partners.</h2>
+            <p data-reveal style="--d: 2">Show your card at the partner and use the discount coupons added to your account throughout your membership.</p>
+          </div>
+
+          <div class="services-grid">
+
+            <article class="service-card" data-reveal style="--d: 1">
+              <span class="service-card__num" aria-hidden="true">01</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-dining" /></svg></span>
+              <h3>Restaurants &amp; cafés</h3>
+              <p>Discounts and special offers at partner restaurants and cafés.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Fixed-value discount coupons</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Members-only offers</li>
+              </ul>
+            </article>
+
+            <article class="service-card" data-reveal style="--d: 2">
+              <span class="service-card__num" aria-hidden="true">02</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-hotel" /></svg></span>
+              <h3>Hotels &amp; experiences</h3>
+              <p>Offers and discounts at partner hotels, venues and events.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Special member rates</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Discounts on events</li>
+              </ul>
+            </article>
+
+            <article class="service-card" data-reveal style="--d: 3">
+              <span class="service-card__num" aria-hidden="true">03</span>
+              <span class="service-card__icon" aria-hidden="true"><svg class="icon"><use href="/imgs/icons.svg#i-bag" /></svg></span>
+              <h3>Stores &amp; brands</h3>
+              <p>Discounts at a range of stores and brands.</p>
+              <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Coupons delivered to your account</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>A partner list that keeps growing</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="services-note" data-reveal>
+            <svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-shield" /></svg>
+            <span>The partner gives the discount in its own store under each offer&apos;s terms, as set out in the <a href="/en/terms">terms and conditions</a>.</span>
+          </p>
+        </div>
+      </section>
 
       <!-- ============================================================ How it works -->
       <section class="section section--deep" id="how">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow" data-reveal>How it works</span>
-            <h2 data-reveal style="--d: 1">From sign-up to your card in minutes.</h2>
+            <h2 data-reveal style="--d: 1">From sign-up to your first discount in minutes.</h2>
           </div>
           <ol class="steps">
             <li data-reveal>
@@ -83,7 +135,7 @@
             </li>
             <li data-reveal style="--d: 2">
               <h3>Use your card</h3>
-              <p>Your digital card lives on your phone, and your membership details are in your account.</p>
+              <p>Show your card at the partner and use the discount coupons in your account.</p>
             </li>
           </ol>
         </div>
@@ -107,6 +159,7 @@
                 <small>15% VAT included</small>
               </div>
               <ul class="check-list">
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Exclusive discounts and offers at our partners</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Digital membership card with a QR code</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Reminder before it ends, one-tap renewal</li>
               </ul>
@@ -118,7 +171,7 @@
               <h3>Memberships for your team, under your name</h3>
               <p class="plan__lead">Buy as many memberships as you need and hand them to your employees from your company dashboard.</p>
               <ul class="check-list">
-                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Your company name on every employee card</li>
+                <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Partner discounts for every employee, with your company name on their card</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Invite employees by email or Excel upload</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>Move a membership to another employee when needed</li>
                 <li><svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-check" /></svg>VAT invoice in your company's name, and volume pricing</li>
@@ -135,7 +188,7 @@
           <div class="section-head" style="margin: 0">
             <span class="eyebrow" data-reveal>Membership card</span>
             <h2 data-reveal style="--d: 1">Your card, always on your phone.</h2>
-            <p data-reveal style="--d: 2">A digital card with your name, member number and QR code that can be verified in seconds. Corporate cards carry the company's name.</p>
+            <p data-reveal style="--d: 2">A digital card with your name, member number and QR code that a partner verifies in seconds to redeem your coupon. Corporate cards carry the company's name.</p>
           </div>
           <div class="showcase__cards" aria-hidden="true" data-reveal style="--d: 1">
             <div class="member-card">
@@ -181,7 +234,7 @@
           <div class="faq" data-reveal>
             <details>
               <summary>What does the membership include?<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
-              <div class="faq__body">A digital membership card in your name and an account on the platform for a full year, under the terms &amp; conditions.</div>
+              <div class="faq__body">Discounts, offers and discount coupons at our partners for a full year, with a digital membership card in your name that partners verify. The membership includes no other services.</div>
             </details>
             <details>
               <summary>How long is the membership, and when does it start?<svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-plus" /></svg></summary>
@@ -209,7 +262,7 @@
             <div class="family__text">
               <span class="eyebrow">Part of The Luxury Club family</span>
               <img src="/imgs/dasman-logo-light.png" width="360" height="197" loading="lazy" alt="Dasman" />
-              <p>Dasman is an exclusive membership for Kuwaiti students studying in Riyadh, bringing services, offers and activities together on one platform.</p>
+              <p>Dasman is an exclusive discount membership for Kuwaiti students studying in Riyadh, with offers and rewards at its partners.</p>
             </div>
             <a class="btn btn-ghost" href="https://dasman.the-luxury-club.com/index-en?utm_source=luxury&amp;utm_medium=site&amp;utm_campaign=family" target="_blank" rel="noopener">Discover Dasman <svg class="icon" aria-hidden="true"><use href="/imgs/icons.svg#i-arrow-out" /></svg></a>
           </div>
