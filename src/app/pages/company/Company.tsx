@@ -14,6 +14,7 @@ import { useToast } from '../../components/Toast';
 import { daysLeft, formatDate, formatMoney } from '../../lib/format';
 import { startPayment } from '../account/Checkout';
 import { PAYMENTS_LIVE } from '../../lib/payments';
+import { PayButton } from '../../components/PayButton';
 import { usePricing, type PublicPricing } from '../../lib/pricing';
 
 type Overview = {
@@ -94,8 +95,8 @@ export default function Company() {
             <strong>{openQuote ? t('co.pendingContract') : contract?.expired ? t('account.expiredTitle') : t('co.noContract')}</strong>
             <p>{openQuote ? t('co.pendingLead') : t('co.noContractLead')}</p>
           </div>
-          {PAYMENTS_LIVE && payable?.payment_url ? (
-            <a className="btn btn-gold btn-lg" href={payable.payment_url}>{t('co.payLink')} {formatMoney(payable.total)} {t('common.sar')}</a>
+          {PAYMENTS_LIVE && payable ? (
+            <PayButton className="btn btn-gold btn-lg" orderId={payable.id}>{t('co.payLink')} {formatMoney(payable.total)} {t('common.sar')}</PayButton>
           ) : contract?.expired ? (
             <button type="button" className="btn btn-gold btn-lg" onClick={() => setModal('renew')}>{t('co.renew')}</button>
           ) : !openQuote ? (
@@ -207,7 +208,7 @@ export default function Company() {
                     <td>{formatMoney(o.total)} {t('common.sar')}</td>
                     <td><span className={`badge badge--${o.status}`}>{t(`pay.${o.status}` as 'pay.paid')}</span></td>
                     <td className="end">
-                      {PAYMENTS_LIVE && o.status === 'pending' && o.payment_url && <a className="btn btn-gold btn-sm" href={o.payment_url}>{t('co.payLink')}</a>}
+                      {PAYMENTS_LIVE && o.status === 'pending' && <PayButton className="btn btn-gold btn-sm" orderId={o.id}>{t('co.payLink')}</PayButton>}
                     </td>
                   </tr>
                 ))}

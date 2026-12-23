@@ -16,13 +16,18 @@ Deno.serve(async (req) => {
   // Each webhook once (MyFatoorah retries up to 5 times).
   const reference = `webhook:${body.Event.Reference ?? crypto.randomUUID()}`;
   const { error: dup } = await admin.from('payment_events').insert({ source: 'webhook', reference, payload: body });
-  if (dup) return new Response('ok');
+  if (dup?.code === '23505') return new Response('ok');
+  if (dup) return new Response('retry', { status: 500 });
 
   if (body.Event.Name === 'PAYMENT_STATUS_CHANGED' && body.Data.Transaction?.Status === 'SUCCESS') {
     try {
-      await settle({ paymentId: body.Data.Transaction.PaymentId, orderId: body.Data.Invoice?.UserDefinedField ?? null }, 'webhook');
+      const outcome = await settle({ paymentId: body.Data.Transaction.PaymentId, orderId: body.Data.Invoice?.UserDefinedField ?? null }, 'webhook');
+      // Paid at MyFatoorah but not activated here: have it sent again.
+      if (outcome.status === 'pending') throw new Error(`not activated: ${outcome.order_id}`);
     } catch (err) {
       console.error(err);
+      // Forget this delivery, or the retry would be skipped as a repeat.
+      await admin.from('payment_events').delete().eq('reference', reference);
       return new Response('retry', { status: 500 });
     }
   }

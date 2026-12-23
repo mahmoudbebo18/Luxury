@@ -47,6 +47,8 @@ export function sendPayment(i: SendPaymentInput) {
     Language: i.language === 'en' ? 'EN' : 'AR',
     CustomerReference: i.reference,
     UserDefinedField: i.orderId,
+    // One MyFatoorah account serves Luxury and Dasman: each invoice names its own webhook.
+    WebhookUrl: `${Deno.env.get('SUPABASE_URL')}/functions/v1/myfatoorah-webhook`,
     ...(CURRENCY && { DisplayCurrencyIso: CURRENCY }),
     InvoiceItems: [{ ItemName: i.itemName, Quantity: i.quantity, UnitPrice: Math.round((i.value / i.quantity) * 1000) / 1000 }].filter(
       // MyFatoorah requires sum(items) == InvoiceValue: skip the line when rounding would break it.

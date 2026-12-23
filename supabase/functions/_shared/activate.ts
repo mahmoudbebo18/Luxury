@@ -40,8 +40,9 @@ export async function settle(key: { paymentId?: string | null; orderId?: string 
   if (order.status === 'paid') return { status: 'paid', order_id: order.id, order_no: order.order_no, for: kind };
   if (!isPaid(status)) return { status: status.InvoiceStatus === 'Canceled' ? 'failed' : 'pending', order_id: order.id, for: kind };
 
-  // Same invoice and same amount, or nothing is activated.
-  if (order.mf_invoice_id && String(order.mf_invoice_id) !== String(status.InvoiceId)) return { status: 'failed', order_id: order.id, for: kind };
+  // The invoice must be ours for this order, and for the same amount. An older link of the same order
+  // counts too (a new link replaces mf_invoice_id, but the old page can still be paid).
+  if (status.UserDefinedField !== order.id && String(order.mf_invoice_id) !== String(status.InvoiceId)) return { status: 'failed', order_id: order.id, for: kind };
   if (Math.abs(Number(status.InvoiceValue) - Number(order.total)) > 0.01) {
     console.error('amount mismatch', order.order_no, status.InvoiceValue, order.total);
     return { status: 'failed', order_id: order.id, for: kind };

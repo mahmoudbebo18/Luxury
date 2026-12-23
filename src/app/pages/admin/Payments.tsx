@@ -214,7 +214,7 @@ function OrderModal({ order: o, onClose }: { order: AdminOrder | null; onClose: 
   useEffect(() => {
     setView('main');
     setRef('');
-    setLink(o?.payment_url ?? null);
+    setLink(null); // a stored link may be dead (3 days at MyFatoorah): made again on request
     if (o) setPrice({ quantity: String(o.quantity), unit: String(Number(o.unit_price)), notes: o.notes ?? '' });
   }, [o?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -307,7 +307,7 @@ function OrderModal({ order: o, onClose }: { order: AdminOrder | null; onClose: 
                 <input className="ui-input mono" dir="ltr" readOnly value={link} onFocus={(e) => e.target.select()} />
                 <button type="button" className="btn btn-ghost btn-sm" onClick={copy}><Icon name="copy" />نسخ</button>
               </div>
-              {isCompany && <p className="ui-hint">يظهر الرابط أيضًا للشركة في لوحتها تحت «الفواتير».</p>}
+              {isCompany && <p className="ui-hint">الرابط المنسوخ صالح 3 أيام. رسالة البريد ولوحة الشركة فيهما زر دفع لا ينتهي.</p>}
             </div>
           )}
 

@@ -149,6 +149,8 @@ Deno.serve(async (req) => {
         ...row.vars,
       };
       vars.expires_at = formatDate(row.vars.expires_at, en);
+      // MyFatoorah links die after 3 days: the button opens the company page, which makes a fresh one.
+      if (row.kind === 'payment_link') vars.payment_url = vars.company_url;
       if (row.vars.token) vars.invite_url = `${siteUrl}/join/${row.vars.token}`;
       if (row.vars.order_type) vars.order_type_label = ORDER_TYPE[row.vars.order_type]?.[en ? 1 : 0] ?? row.vars.order_type;
 

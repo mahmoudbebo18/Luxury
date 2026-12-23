@@ -27,6 +27,10 @@ Deno.serve(async (req) => {
     const { order_id, origin } = await req.json();
     const { data: order } = await admin.from('orders').select('*').eq('id', order_id).maybeSingle();
     if (!order) return json({ error: 'not_found' }, 404);
+    // Closed until PAYMENTS_OPEN=true, except for one order chosen for the live test.
+    if (Deno.env.get('PAYMENTS_OPEN') !== 'true' && order.id !== Deno.env.get('PAYMENTS_TEST_ORDER')) {
+      return json({ error: 'payments_not_live' }, 503);
+    }
     if (order.status !== 'pending') return json({ error: 'not_payable', status: order.status }, 409);
 
     const [{ data: profile }, { data: isAdmin }] = await Promise.all([

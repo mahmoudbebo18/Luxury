@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, Skeleton } from '../../components/States';
 import { formatDate, formatMoney } from '../../lib/format';
 import { methodLabel, orderLabel, statusLabel, useMyOrders, type MyOrder } from './shared';
 import { PAYMENTS_LIVE } from '../../lib/payments';
+import { PayButton } from '../../components/PayButton';
 
 export default function Payments() {
   const { t, lang } = useT();
@@ -84,8 +85,8 @@ export default function Payments() {
                           </button>
                         ) : o.status === 'pending' && o.type === 'individual' ? (
                           <Link className="btn btn-gold btn-sm" to="/checkout">{t('pay.continue')}</Link>
-                        ) : PAYMENTS_LIVE && o.status === 'pending' && o.payment_url ? (
-                          <a className="btn btn-gold btn-sm" href={o.payment_url}>{t('pay.continue')}</a>
+                        ) : PAYMENTS_LIVE && o.status === 'pending' ? (
+                          <PayButton className="btn btn-gold btn-sm" orderId={o.id}>{t('pay.continue')}</PayButton>
                         ) : null}
                       </td>
                     </tr>
